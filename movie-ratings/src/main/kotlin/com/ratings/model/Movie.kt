@@ -9,6 +9,6 @@ data class Movie(
     val title: String,
     val year: Int,
     val genre: MovieGenre,
-    val ratings: MutableList<MovieRating> = mutableListOf(),
+    val ratings: List<MovieRating> = listOf(),
     val cast: List<Actor> = listOf()
 )

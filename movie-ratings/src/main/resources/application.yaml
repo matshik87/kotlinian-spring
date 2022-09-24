@@ -7,3 +7,8 @@ spring:
 
 mongodb:
   url: mongodb://localhost:27017
+
+logging:
+  level:
+    com:
+      ratings: DEBUG
