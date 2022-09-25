@@ -4,6 +4,7 @@ buildscript {
         springBootVersion = '2.0.2.RELEASE'
     }
     repositories {
+        mavenLocal()
         mavenCentral()
     }
     dependencies {
@@ -16,6 +17,8 @@ buildscript {
 ext {
     movieRatings_version = "1.0.0-SNAPSHOT"
     taxiService_version = "1.0.0-SNAPSHOT"
+    taxiGroup = 'com.taxi'
+    testContainers_version = '1.17.3'
 }
 
 
@@ -24,11 +27,23 @@ project(":movie-ratings") {
     version = "$movieRatings_version"
 }
 
+project(":taxi-repository") {
+    group = "$taxiGroup"
+    version = "$taxiService_version"
+}
+
+project(":taxi-model") {
+    group = "$taxiGroup"
+    version = "$taxiService_version"
+}
+
 allprojects {
     apply plugin: 'kotlin'
     apply plugin: 'kotlin-spring'
     apply plugin: 'idea'
     apply plugin: 'io.spring.dependency-management'
+    apply plugin: 'maven-publish'
+    buildDir = "target/"
 
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
@@ -46,6 +61,7 @@ allprojects {
     }
 
     repositories {
+        mavenLocal()
         mavenCentral()
     }
 

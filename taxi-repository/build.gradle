@@ -1,0 +1,16 @@
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "$taxiGroup:taxi-model:$taxiService_version"
+    implementation "org.springframework.boot:spring-boot-starter-data-redis-reactive"
+    implementation "org.springframework.boot:spring-boot-starter-webflux"
+    testImplementation "org.testcontainers:testcontainers:$testContainers_version"
+    testImplementation "org.testcontainers:junit-jupiter:$testContainers_version"
+    testImplementation "io.projectreactor:reactor-test"
+}
+
+test {
+    useJUnitPlatform()
+}

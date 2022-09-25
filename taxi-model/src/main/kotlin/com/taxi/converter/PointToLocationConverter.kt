@@ -4,11 +4,15 @@ import com.taxi.dto.request.LocationDto
 import org.springframework.core.convert.converter.Converter
 import org.springframework.data.geo.Point
 import org.springframework.lang.Nullable
+import java.util.*
 
 class PointToLocationConverter : Converter<Point, LocationDto> {
     @Nullable
     override fun convert(source: Point): LocationDto? {
-        return source?.let { LocationDto(null, it.y, it.x) } ?: null
+        if (Objects.isNull(source)) {
+            return null
+        }
+        return LocationDto(null, source.y, source.x)
     }
 
 }

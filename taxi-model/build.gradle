@@ -1,7 +1,5 @@
-group 'com.taxi'
-version "$taxiService_version"
-
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
