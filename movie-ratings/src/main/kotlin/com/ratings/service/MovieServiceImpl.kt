@@ -5,9 +5,11 @@ import com.ratings.model.Movie
 import com.ratings.model.MovieRating
 import com.ratings.repositories.MovieRepository
 import org.slf4j.LoggerFactory
+import org.springframework.stereotype.Service
 import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 
+@Service
 class MovieServiceImpl(val movieRepository: MovieRepository) : MovieService {
     private val logger = LoggerFactory.getLogger(this::class.java)
 
