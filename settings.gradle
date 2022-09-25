@@ -1,2 +1,3 @@
 rootProject.name = 'spring-boot-apps'
-include('movie-ratings')
+include 'movie-ratings'
+include 'taxi-model'

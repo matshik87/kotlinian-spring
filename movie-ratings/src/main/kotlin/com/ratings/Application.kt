@@ -29,7 +29,7 @@ class Application {
                 Arrays.asList(MovieRating("Good Movie", 5, Date())),
                 listOf(Actor("Lionardo Dicaprio", "Jack", 1), Actor("Kate Winslet", "Rose", 2))
             );
-            Mono.just(movie).subscribe({ movie -> movieService.save(movie).subscribe(); });
+            Mono.just(movie).subscribe({ item -> movieService.save(item).subscribe(); });
         };
     }
 }

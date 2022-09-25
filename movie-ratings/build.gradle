@@ -1,13 +1,11 @@
-group = "com.movies"
-
-version = "$movieRatings_version"
-
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-data-mongodb-reactive")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("io.github.microutils:kotlin-logging-jvm:2.0.11")
+    testImplementation("io.projectreactor:reactor-test")
 }
