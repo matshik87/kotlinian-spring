@@ -1,9 +1,7 @@
-repositories {
-    mavenCentral()
-}
-
 dependencies {
-    implementation "$taxiGroup:taxi-model:$taxiService_version"
+    //TODO: fix it someday
+//    implementation "$taxiGroup:taxi-model:$taxiService_version"
+    implementation project(":taxi-model")
     implementation "org.springframework.boot:spring-boot-starter-data-redis-reactive"
     implementation "org.springframework.boot:spring-boot-starter-webflux"
     testImplementation "org.testcontainers:testcontainers:$testContainers_version"
