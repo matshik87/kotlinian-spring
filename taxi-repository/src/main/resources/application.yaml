@@ -1,0 +1,4 @@
+redisProps:
+  acceptEventChannel: accepted_event_channel
+  database: db
+  port: 6379
