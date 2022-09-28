@@ -27,7 +27,7 @@ project(":movie-ratings") {
     version = "$movieRatings_version"
 }
 
-project(":taxi-repository") {
+project(":taxi-service") {
     group = "$taxiGroup"
     version = "$taxiService_version"
 }

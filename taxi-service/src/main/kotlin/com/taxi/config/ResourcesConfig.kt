@@ -10,6 +10,6 @@ class ResourcesConfig {
     @Bean
     fun objectMapper(): ObjectMapper = ObjectMapper()
 
-//    @Bean
-//    fun locationToPointConverter() = LocationToPointConverter()
+    @Bean
+    fun locationToPointConverter() = LocationToPointConverter()
 }
