@@ -2,5 +2,9 @@ server:
   port: 9090
 redisProps:
   acceptEventChannel: accepted_event_channel
-  database: db
+  database: 127.0.0.1
   port: 6379
+logging:
+  level:
+    com:
+      taxi: DEBUG

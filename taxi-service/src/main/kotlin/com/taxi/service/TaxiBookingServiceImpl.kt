@@ -1,15 +1,15 @@
 package com.taxi.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.ObjectWriter
 import com.taxi.config.RedisProperties
-import com.taxi.converter.LocationToPointConverter
+import com.taxi.conversion.GeoPointToPointConverter
+import com.taxi.conversion.LocationDtoToGeoPointConverter
 import com.taxi.dto.request.TaxiBookedEventDto
 import com.taxi.dto.request.TaxiBookingAcceptedEventDto
 import com.taxi.dto.request.TaxiBookingCancelledEventDto
 import com.taxi.entity.TaxiBooking
 import com.taxi.enum.TaxiBookingStatus
 import com.taxi.enum.TaxiType
-import com.taxi.repository.TaxiRepository
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.data.geo.Circle
@@ -25,39 +25,43 @@ import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 
 @Service
-class TaxiBookingServiceImpl (
-    val redisTemplate: RedisTemplate<String, String>,
-    val redisReactiveTemplate: ReactiveRedisTemplate<String, String>,
-    val repository: TaxiRepository,
-    val objectMapper: ObjectMapper,
-    val locationToPointConverter: LocationToPointConverter,
+class TaxiBookingServiceImpl(
+    val redisQueueTemplate: RedisTemplate<String, String>,
+    redisReactiveTemplate: ReactiveRedisTemplate<String, TaxiBooking>,
+    private val objectWriter: ObjectWriter,
+    val geoPointToPointConverter: GeoPointToPointConverter,
+    val locationDtoToGeoPointConverter: LocationDtoToGeoPointConverter,
     val redisProperties: RedisProperties
 ) : TaxiBookingService {
+    companion object {
+        private const val BOOKING_KEY = "taxi-booking"
+    }
 
-    val logger: Logger = LoggerFactory.getLogger(this::class.java)
+    private val logger: Logger = LoggerFactory.getLogger(this::class.java)
+    private val hashOps = redisReactiveTemplate.opsForHash<String, TaxiBooking>()
+    private val geoOps = redisReactiveTemplate.opsForGeo()
 
-    override fun book(taxiBookedEvent: TaxiBookedEventDto): Mono<TaxiBooking> {
-        logger.debug("Booking taxi event: {}", taxiBookedEvent)
-        return repository.save(
-            TaxiBooking(
-                taxiBookedEvent, locationToPointConverter.convert(taxiBookedEvent.start),
-                locationToPointConverter.convert(taxiBookedEvent.destination)
-            )
-        ).flatMap { entity ->
-            when {
-                entity.start != null && entity.taxiBookingId != null -> redisReactiveTemplate.opsForGeo().add(
-                    getTaxiTypeBooking(taxiBookedEvent.taxiType), entity.start, entity.taxiBookingId
-                ).flatMap { Mono.just(entity) }
+    override fun book(event: TaxiBookedEventDto): Mono<TaxiBooking> {
+        logger.debug("Booking taxi event: {}", event)
+        val taxiBooking = TaxiBooking(
+            event, locationDtoToGeoPointConverter.convert(event.start),
+            locationDtoToGeoPointConverter.convert(event.destination)
+        )
 
-                else -> Mono.just(entity)
+        return persistEntity(taxiBooking)
+            .flatMap { entity ->
+                entity.start?.let {
+                    geoPointToPointConverter.convert(it)?.let { point ->
+                        geoOps.add(getTaxiTypeBooking(event.taxiType), point, entity).map { entity }
+                    }
+                } ?: kotlin.run { Mono.just(entity) }
             }
-        }
     }
 
     override fun cancel(taxiBookingId: String, taxiCancelEvent: TaxiBookingCancelledEventDto): Mono<TaxiBooking> {
         logger.debug("Canceling Taxi booking: {} - event: {}", taxiBookingId, taxiCancelEvent)
-        return repository.findById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotFoundException(taxiBookingId)))
+        return getById(taxiBookingId)
+            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
             .map {
                 logger.info("Canceling booking: {}", taxiBookingId)
                 it.copy(
@@ -65,19 +69,19 @@ class TaxiBookingServiceImpl (
                     reasonToCancel = taxiCancelEvent.reason,
                     cancelTime = taxiCancelEvent.cancelDate
                 )
-            }.flatMap { repository.save(it) }
+            }.flatMap { persistEntity(it) }
     }
 
     override fun accept(taxiBookingId: String, acceptedEvent: TaxiBookingAcceptedEventDto): Mono<TaxiBooking> {
         logger.debug("Accepting taxi booking {} - event: {}", taxiBookingId, acceptedEvent)
-        return repository.findById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotFoundException(taxiBookingId)))
+        return getById(taxiBookingId)
+            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
             .flatMap {
-                repository.save(it.copy(taxiId = acceptedEvent.taxiId, acceptedTime = acceptedEvent.acceptedTime))
+                persistEntity(it.copy(taxiId = acceptedEvent.taxiId, acceptedTime = acceptedEvent.acceptedTime))
                     .doOnSuccess {
-                        redisTemplate.convertAndSend(
+                        redisQueueTemplate.convertAndSend(
                             redisProperties.acceptEventChannel,
-                            objectMapper.writer().writeValueAsString(acceptedEvent)
+                            objectWriter.writeValueAsString(acceptedEvent)
                         )
                     }
             }
@@ -88,7 +92,7 @@ class TaxiBookingServiceImpl (
         latitude: Double,
         longitude: Double,
         radius: Double
-    ): Flux<GeoResult<RedisGeoCommands.GeoLocation<String>>> {
+    ): Flux<GeoResult<RedisGeoCommands.GeoLocation<TaxiBooking>>> {
         logger.debug(
             "Retrieving all bookings: Taxi type: {}, Latitude: {}, Longitude: {} in radius {} km",
             taxiType,
@@ -96,7 +100,7 @@ class TaxiBookingServiceImpl (
             longitude,
             radius
         )
-        return redisReactiveTemplate.opsForGeo().radius(
+        return geoOps.radius(
             getTaxiTypeBooking(taxiType),
             Circle(Point(longitude, latitude), Distance(radius, Metrics.KILOMETERS))
         )
@@ -107,14 +111,24 @@ class TaxiBookingServiceImpl (
         taxiBookingStatus: TaxiBookingStatus
     ): Mono<TaxiBooking> {
         logger.debug("Updating Taxi booking identified by {} with status: {}", taxiBookingId, taxiBookingStatus)
-        return repository.findById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotFoundException(taxiBookingId)))
-            .flatMap { repository.save(it.copy(bookingStatus = taxiBookingStatus)) }
+        return getById(taxiBookingId)
+            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
+            .flatMap { persistEntity(it.copy(bookingStatus = taxiBookingStatus)) }
     }
 
-    override fun getTaxiBooking(taxiBookingId: String): Mono<TaxiBooking> {
+    override fun getById(taxiBookingId: String): Mono<TaxiBooking> {
         logger.debug("Obtaining taxiBooking by id: {}", taxiBookingId)
-        return repository.findById(taxiBookingId)
+        return hashOps.get(BOOKING_KEY, taxiBookingId)
     }
+
+    private fun persistEntity(
+        taxiBooking: TaxiBooking
+    ) = hashOps.put(
+        BOOKING_KEY,
+        taxiBooking.taxiBookingId,
+        taxiBooking
+    ).filter { it }
+        .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBooking.taxiBookingId)))
+        .flatMap { getById(taxiBooking.taxiBookingId) }
 }
 

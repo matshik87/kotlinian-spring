@@ -4,6 +4,7 @@ dependencies {
     implementation project(":taxi-model")
     implementation "org.springframework.boot:spring-boot-starter-data-redis-reactive"
     implementation "org.springframework.boot:spring-boot-starter-webflux"
+    implementation "io.projectreactor:reactor-core"
     testImplementation "org.testcontainers:testcontainers:$testContainers_version"
     testImplementation "org.testcontainers:junit-jupiter:$testContainers_version"
     testImplementation "io.projectreactor:reactor-test"

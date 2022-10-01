@@ -1,29 +1,40 @@
 package com.taxi.entity
 
+import com.fasterxml.jackson.annotation.JsonProperty
 import com.taxi.dto.request.TaxiBookedEventDto
 import com.taxi.enum.TaxiBookingStatus
 import org.springframework.data.annotation.Id
-import org.springframework.data.geo.Point
-import org.springframework.data.redis.core.RedisHash
+import java.io.Serializable
 import java.util.*
 
-@RedisHash("TaxiBooking")
 data class TaxiBooking(
-    @Id val taxiBookingId: String?,
-    val start: Point?,
+    @JsonProperty("taxiBookingId")
+    @Id val taxiBookingId: String,
+    @JsonProperty("start")
+    val start: GeoPoint?,
+    @JsonProperty("startTime")
     val startTime: Date?,
-    val end: Point?,
+    @JsonProperty("end")
+    val end: GeoPoint?,
+    @JsonProperty("endTime")
     val endTime: Date?,
+    @JsonProperty("bookedTime")
     val bookedTime: Date,
+    @JsonProperty("acceptedTime")
     val acceptedTime: Date?,
+    @JsonProperty("customerId")
     val customerId: Long,
+    @JsonProperty("bookingStatus")
     val bookingStatus: TaxiBookingStatus,
+    @JsonProperty("reasonToCancel")
     val reasonToCancel: String?,
+    @JsonProperty("cancelTime")
     val cancelTime: Date?,
+    @JsonProperty("taxiId")
     val taxiId: String?,
-) {
-    constructor(event: TaxiBookedEventDto, start: Point?, end: Point?) : this(
-        null,
+) : Serializable {
+    constructor(event: TaxiBookedEventDto, start: GeoPoint?, end: GeoPoint?) : this(
+        event.taxiBookingId,
         start,
         null,
         end,

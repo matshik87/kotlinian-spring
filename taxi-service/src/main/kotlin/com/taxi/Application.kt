@@ -8,8 +8,10 @@ import org.springframework.boot.ApplicationRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 import org.springframework.context.annotation.Bean
+import org.springframework.web.reactive.config.EnableWebFlux
 import java.util.*
 
+@EnableWebFlux
 @SpringBootApplication
 class Application {
     @Bean
@@ -25,7 +27,9 @@ class Application {
                         1L,
                         TaxiType.MINI
                     )
-                ).subscribe()
+                )
+                    .doOnError { println(it) }
+                    .subscribe()
             }
             for (i in 0..2) {
                 taxiBookingService.book(

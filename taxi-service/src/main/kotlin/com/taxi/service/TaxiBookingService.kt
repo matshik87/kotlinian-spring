@@ -21,11 +21,11 @@ interface TaxiBookingService {
 
     fun getBookings(
         taxiType: TaxiType, latitude: Double, longitude: Double, radius: Double
-    ): Flux<GeoResult<RedisGeoCommands.GeoLocation<String>>>
+    ): Flux<GeoResult<RedisGeoCommands.GeoLocation<TaxiBooking>>>
 
     fun updateBookingStatus(taxiBookingId: String, taxiBookingStatus: TaxiBookingStatus): Mono<TaxiBooking>
 
-    fun getTaxiBooking(taxiBookingId: String): Mono<TaxiBooking>
+    fun getById(taxiBookingId: String): Mono<TaxiBooking>
 
     fun getTaxiTypeBooking(taxiType: TaxiType): String = "${taxiType}-Bookings"
 
