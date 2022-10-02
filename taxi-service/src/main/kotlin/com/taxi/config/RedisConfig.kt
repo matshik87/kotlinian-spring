@@ -27,8 +27,6 @@ class RedisConfig(@Autowired val redisProperties: RedisProperties) {
     @Bean
     fun reactiveRedisTemplate(connectionFactory: ReactiveRedisConnectionFactory): ReactiveRedisTemplate<String, TaxiBooking> {
         val valueSerializer = Jackson2JsonRedisSerializer(TaxiBooking::class.java)
-        val context = RedisSerializationContext.newSerializationContext<String, TaxiBooking>(StringRedisSerializer())
-            .value(valueSerializer).build()
         val serializationContext = RedisSerializationContext
             .newSerializationContext<String, TaxiBooking>(StringRedisSerializer())
             .key(StringRedisSerializer())

@@ -1,6 +1,6 @@
 server:
   port: 9090
-redisProps:
+redis-conf:
   acceptEventChannel: accepted_event_channel
   database: 127.0.0.1
   port: 6379
