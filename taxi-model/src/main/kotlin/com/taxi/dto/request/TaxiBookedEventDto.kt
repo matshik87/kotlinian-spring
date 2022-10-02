@@ -6,7 +6,7 @@ import java.util.*
 data class TaxiBookedEventDto(
     val taxiBookingId: String = UUID.randomUUID().toString(),
     val start: LocationDto,
-    val destination: LocationDto,
+    val end: LocationDto,
     val bookedTime: Date = Date(),
     val customerId: Long,
     val taxiType: TaxiType

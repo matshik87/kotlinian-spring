@@ -1,0 +1,223 @@
+openapi: 3.0.3
+info:
+  title: Taxi Service - OpenAPI 3.0
+  description: just a dummy OpenApi file
+  version: 1.0.0
+servers:
+  - url: https://127.0.0.1:9090/taxibookings
+paths:
+  /:
+    post:
+      summary: Adding booking
+      description: Adds Taxi Booking
+      operationId: addBooking
+      requestBody:
+        description: Update an existent pet in the store
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookTaxiEvent'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxiServiceResponse'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Taxi Booking not found
+        '405':
+          description: Validation exception
+    get:
+      summary: Retrieve bookings per location
+      description: REtrieving Taxi Bookings per location
+      operationId: retrieveBooking
+      parameters:
+        - name: "type"
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/TaxiTypeEnum'
+        - name: "latitude"
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: "longitude"
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: "radius"
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json;charset=UTF-8:
+              schema:
+                $ref: '#/components/schemas/TaxiServiceResponse'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Taxi Booking not found
+        '405':
+          description: Validation exception
+  /{taxiBookingId}/cancel:
+    put:
+      summary: Cancel booking
+      description: Canceling Taxi Booking
+      operationId: cancelBooking
+      parameters:
+        - name: taxiBookingId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Cancel an existing booking
+        content:
+          application/json;charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/CancelTaxiEvent'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json;charset=UTF-8:
+              schema:
+                $ref: '#/components/schemas/TaxiServiceResponse'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Taxi Booking not found
+        '405':
+          description: Validation exception
+  /{taxiBookingId}/accept:
+    put:
+      summary: Accept booking
+      description: Accepting Taxi Booking
+      operationId: acceptBooking
+      parameters:
+        - name: taxiBookingId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Cancel an existing booking
+        content:
+          application/json;charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/AcceptTaxiEvent'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json;charset=UTF-8:
+              schema:
+                $ref: '#/components/schemas/TaxiAcceptServiceResponse'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Taxi Booking not found
+        '405':
+          description: Validation exception
+components:
+  schemas:
+    TaxiTypeEnum:
+      type: string
+      enum: [ 'mini','nano', 'van' ]
+    LocationDto:
+      type: object
+      properties:
+        name:
+          type: string
+        latitude:
+          type: number
+          required: true
+        longitude:
+          type: number
+          required: true
+    TaxiServiceResponse:
+      type: object
+      properties:
+        taxiBookingId:
+          type: string
+          format: uuid
+    TaxiAcceptServiceResponse:
+      required:
+        - taxiBookingId
+        - taxiId
+        - acceptedTime
+      type: object
+      properties:
+        taxiBookingId:
+          type: string
+          format: uuid
+        taxiId:
+          type: string
+          format: uuid
+        acceptedTime:
+          type: string
+          format: 'date-time'
+    BookTaxiEvent:
+      required:
+        - start
+        - end
+        - customerId
+        - taxiType
+      type: object
+      properties:
+        taxiBookingId:
+          type: string
+          format: uuid
+        start:
+          $ref: '#/components/schemas/LocationDto'
+        end:
+          $ref: '#/components/schemas/LocationDto'
+        bookedTime:
+          type: string
+          format: 'date-time'
+        customerId:
+          type: number
+        taxiType:
+          $ref: '#/components/schemas/TaxiTypeEnum'
+    CancelTaxiEvent:
+      required:
+        - taxiBookingId
+        - reason
+      type: object
+      properties:
+        taxiBookingId:
+          type: string
+          format: uuid
+        reason:
+          type: string
+        cancelDate:
+          $ref: '#/components/schemas/LocationDto'
+    AcceptTaxiEvent:
+      required:
+        - taxiBookingId
+        - taxiId
+      type: object
+      properties:
+        taxiBookingId:
+          type: string
+          format: uuid
+        taxiId:
+          type: string
+          format: uuid
+        acceptedTime:
+          type: string
+          format: 'date-time'

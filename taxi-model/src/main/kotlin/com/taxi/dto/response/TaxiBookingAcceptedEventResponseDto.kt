@@ -5,5 +5,5 @@ import java.util.*
 data class TaxiBookingAcceptedEventResponseDto(
     val taxiBookingId: String,
     val taxiId: String,
-    val acceptedTime: Date
+    val acceptedTime: Date?
 )

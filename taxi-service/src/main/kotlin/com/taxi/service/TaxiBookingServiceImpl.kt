@@ -45,7 +45,7 @@ class TaxiBookingServiceImpl(
         logger.debug("Booking taxi event: {}", event)
         val taxiBooking = TaxiBooking(
             event, locationDtoToGeoPointConverter.convert(event.start),
-            locationDtoToGeoPointConverter.convert(event.destination)
+            locationDtoToGeoPointConverter.convert(event.end)
         )
 
         return persistEntity(taxiBooking)
