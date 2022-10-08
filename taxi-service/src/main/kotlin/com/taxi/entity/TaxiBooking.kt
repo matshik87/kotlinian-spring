@@ -31,7 +31,7 @@ data class TaxiBooking(
     @JsonProperty("cancelTime")
     val cancelTime: Date?,
     @JsonProperty("taxiId")
-    val taxiId: String?,
+    val taxiId: String,
 ) : Serializable {
     constructor(event: TaxiBookedEventDto, start: GeoPoint?, end: GeoPoint?) : this(
         event.taxiBookingId,
@@ -45,6 +45,6 @@ data class TaxiBooking(
         TaxiBookingStatus.ACTIVE,
         null,
         null,
-        null
+        event.taxiId
     )
 }

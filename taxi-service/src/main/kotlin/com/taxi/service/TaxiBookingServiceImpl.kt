@@ -41,18 +41,18 @@ class TaxiBookingServiceImpl(
     private val hashOps = redisReactiveTemplate.opsForHash<String, TaxiBooking>()
     private val geoOps = redisReactiveTemplate.opsForGeo()
 
-    override fun book(event: TaxiBookedEventDto): Mono<TaxiBooking> {
-        logger.debug("Booking taxi event: {}", event)
+    override fun book(taxiBookedEvent: TaxiBookedEventDto): Mono<TaxiBooking> {
+        logger.debug("Booking taxi event: {}", taxiBookedEvent)
         val taxiBooking = TaxiBooking(
-            event, locationDtoToGeoPointConverter.convert(event.start),
-            locationDtoToGeoPointConverter.convert(event.end)
+            taxiBookedEvent, locationDtoToGeoPointConverter.convert(taxiBookedEvent.start),
+            locationDtoToGeoPointConverter.convert(taxiBookedEvent.end)
         )
 
         return persistEntity(taxiBooking)
             .flatMap { entity ->
                 entity.start?.let {
                     geoPointToPointConverter.convert(it)?.let { point ->
-                        geoOps.add(getTaxiTypeBooking(event.taxiType), point, entity).map { entity }
+                        geoOps.add(getTaxiTypeBooking(taxiBookedEvent.taxiType), point, entity).map { entity }
                     }
                 } ?: kotlin.run { Mono.just(entity) }
             }
@@ -61,7 +61,6 @@ class TaxiBookingServiceImpl(
     override fun cancel(taxiBookingId: String, taxiCancelEvent: TaxiBookingCancelledEventDto): Mono<TaxiBooking> {
         logger.debug("Canceling Taxi booking: {} - event: {}", taxiBookingId, taxiCancelEvent)
         return getById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
             .map {
                 logger.info("Canceling booking: {}", taxiBookingId)
                 it.copy(
@@ -74,11 +73,11 @@ class TaxiBookingServiceImpl(
 
     override fun accept(taxiBookingId: String, acceptedEvent: TaxiBookingAcceptedEventDto): Mono<TaxiBooking> {
         logger.debug("Accepting taxi booking {} - event: {}", taxiBookingId, acceptedEvent)
+
         return getById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
             .flatMap {
-                persistEntity(it.copy(taxiId = acceptedEvent.taxiId, acceptedTime = acceptedEvent.acceptedTime))
-                    .doOnSuccess {
+                persistEntity(it.copy(acceptedTime = acceptedEvent.acceptedTime))
+                    .doOnNext {
                         redisQueueTemplate.convertAndSend(
                             redisProperties.acceptEventChannel,
                             objectWriter.writeValueAsString(acceptedEvent)
@@ -112,13 +111,14 @@ class TaxiBookingServiceImpl(
     ): Mono<TaxiBooking> {
         logger.debug("Updating Taxi booking identified by {} with status: {}", taxiBookingId, taxiBookingStatus)
         return getById(taxiBookingId)
-            .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBookingId)))
-            .flatMap { persistEntity(it.copy(bookingStatus = taxiBookingStatus)) }
+            .map { it.copy(bookingStatus = taxiBookingStatus) }
+            .flatMap { persistEntity(it) }
     }
 
     override fun getById(taxiBookingId: String): Mono<TaxiBooking> {
         logger.debug("Obtaining taxiBooking by id: {}", taxiBookingId)
         return hashOps.get(BOOKING_KEY, taxiBookingId)
+            .switchIfEmpty(Mono.error(TaxiBookingNotFoundException(taxiBookingId)))
     }
 
     private fun persistEntity(
@@ -127,8 +127,7 @@ class TaxiBookingServiceImpl(
         BOOKING_KEY,
         taxiBooking.taxiBookingId,
         taxiBooking
-    ).filter { it }
-        .switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBooking.taxiBookingId)))
+    ).switchIfEmpty(Mono.error(TaxiBookingNotPersistedException(taxiBooking.taxiBookingId)))
         .flatMap { getById(taxiBooking.taxiBookingId) }
 }
 

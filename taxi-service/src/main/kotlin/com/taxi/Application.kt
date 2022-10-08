@@ -21,6 +21,7 @@ class Application {
                 taxiBookingService.book(
                     TaxiBookedEventDto(
                         UUID.randomUUID().toString(),
+                        UUID.randomUUID().toString(),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
                         Date(),
@@ -35,6 +36,7 @@ class Application {
                 taxiBookingService.book(
                     TaxiBookedEventDto(
                         UUID.randomUUID().toString(),
+                        UUID.randomUUID().toString(),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
                         Date(),
@@ -46,6 +48,7 @@ class Application {
             for (i in 0..2) {
                 taxiBookingService.book(
                     TaxiBookedEventDto(
+                        UUID.randomUUID().toString(),
                         UUID.randomUUID().toString(),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
                         LocationGenerator.getLocation(79.865072, 6.927610, 3000),
