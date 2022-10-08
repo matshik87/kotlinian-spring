@@ -4,9 +4,9 @@ info:
   description: just a dummy OpenApi file
   version: 1.0.0
 servers:
-  - url: https://127.0.0.1:9090/taxibookings
+  - url: https://127.0.0.1:9090
 paths:
-  /:
+  /taxibookings:
     post:
       summary: Adding booking
       description: Adds Taxi Booking
@@ -69,7 +69,7 @@ paths:
           description: Taxi Booking not found
         '405':
           description: Validation exception
-  /{taxiBookingId}/cancel:
+  /taxibookings/{taxiBookingId}/cancel:
     put:
       summary: Cancel booking
       description: Canceling Taxi Booking
@@ -101,7 +101,7 @@ paths:
           description: Taxi Booking not found
         '405':
           description: Validation exception
-  /{taxiBookingId}/accept:
+  /taxibookings/{taxiBookingId}/accept:
     put:
       summary: Accept booking
       description: Accepting Taxi Booking
@@ -205,7 +205,8 @@ components:
         reason:
           type: string
         cancelDate:
-          $ref: '#/components/schemas/LocationDto'
+          type: string
+          format: 'date-time'
     AcceptTaxiEvent:
       required:
         - taxiBookingId
