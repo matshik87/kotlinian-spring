@@ -3,8 +3,6 @@ info:
   title: Taxi Service - OpenAPI 3.0
   description: just a dummy OpenApi file
   version: 1.0.0
-servers:
-  - url: https://127.0.0.1:9090
 paths:
   /taxibookings:
     post:
@@ -33,7 +31,7 @@ paths:
           description: Validation exception
     get:
       summary: Retrieve bookings per location
-      description: REtrieving Taxi Bookings per location
+      description: Retrieving Taxi Bookings per location
       operationId: retrieveBooking
       parameters:
         - name: "type"
@@ -60,7 +58,7 @@ paths:
         '200':
           description: Successful operation
           content:
-            application/json;charset=UTF-8:
+            application/json:
               schema:
                 $ref: '#/components/schemas/TaxiServiceResponse'
         '400':
@@ -84,7 +82,7 @@ paths:
       requestBody:
         description: Cancel an existing booking
         content:
-          application/json;charset=UTF-8:
+          application/json:
             schema:
               $ref: '#/components/schemas/CancelTaxiEvent'
         required: true
@@ -92,7 +90,7 @@ paths:
         '200':
           description: Successful operation
           content:
-            application/json;charset=UTF-8:
+            application/json:
               schema:
                 $ref: '#/components/schemas/TaxiServiceResponse'
         '400':
@@ -116,7 +114,7 @@ paths:
       requestBody:
         description: Cancel an existing booking
         content:
-          application/json;charset=UTF-8:
+          application/json:
             schema:
               $ref: '#/components/schemas/AcceptTaxiEvent'
         required: true
@@ -124,7 +122,7 @@ paths:
         '200':
           description: Successful operation
           content:
-            application/json;charset=UTF-8:
+            application/json:
               schema:
                 $ref: '#/components/schemas/TaxiAcceptServiceResponse'
         '400':
@@ -133,22 +131,9 @@ paths:
           description: Taxi Booking not found
         '405':
           description: Validation exception
+
 components:
   schemas:
-    TaxiTypeEnum:
-      type: string
-      enum: [ 'mini','nano', 'van' ]
-    LocationDto:
-      type: object
-      properties:
-        name:
-          type: string
-        latitude:
-          type: number
-          required: true
-        longitude:
-          type: number
-          required: true
     TaxiServiceResponse:
       type: object
       properties:
@@ -156,10 +141,6 @@ components:
           type: string
           format: uuid
     TaxiAcceptServiceResponse:
-      required:
-        - taxiBookingId
-        - taxiId
-        - acceptedTime
       type: object
       properties:
         taxiBookingId:
@@ -171,15 +152,17 @@ components:
         acceptedTime:
           type: string
           format: 'date-time'
-    BookTaxiEvent:
       required:
-        - start
-        - end
-        - customerId
-        - taxiType
+        - taxiBookingId
+        - taxiId
+        - acceptedTime
+    BookTaxiEvent:
       type: object
       properties:
         taxiBookingId:
+          type: string
+          format: uuid
+        taxiId:
           type: string
           format: uuid
         start:
@@ -193,10 +176,13 @@ components:
           type: number
         taxiType:
           $ref: '#/components/schemas/TaxiTypeEnum'
-    CancelTaxiEvent:
       required:
-        - taxiBookingId
-        - reason
+        - taxiId
+        - start
+        - end
+        - customerId
+        - taxiType
+    CancelTaxiEvent:
       type: object
       properties:
         taxiBookingId:
@@ -207,10 +193,10 @@ components:
         cancelDate:
           type: string
           format: 'date-time'
-    AcceptTaxiEvent:
       required:
         - taxiBookingId
-        - taxiId
+        - reason
+    AcceptTaxiEvent:
       type: object
       properties:
         taxiBookingId:
@@ -222,3 +208,21 @@ components:
         acceptedTime:
           type: string
           format: 'date-time'
+      required:
+        - taxiBookingId
+        - taxiId
+    TaxiTypeEnum:
+      type: string
+      enum: [ 'mini','nano', 'van' ]
+    LocationDto:
+      type: object
+      properties:
+        name:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+      required:
+        - latitude
+        - longitude
