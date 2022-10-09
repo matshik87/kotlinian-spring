@@ -17,7 +17,9 @@ buildscript {
 ext {
     movieRatings_version = "1.0.0-SNAPSHOT"
     taxiService_version = "1.0.0-SNAPSHOT"
+    twitter_clone_version = "1.0.0-SNAPSHOT"
     taxiGroup = 'com.taxi'
+    twitterGroup = 'org.twitter'
     testContainers_version = '1.17.3'
 }
 
@@ -35,6 +37,11 @@ project(":taxi-service") {
 project(":taxi-model") {
     group = "$taxiGroup"
     version = "$taxiService_version"
+}
+
+project(":twitter-clone") {
+    group = "$twitterGroup"
+    version = "$twitter_clone_version"
 }
 
 allprojects {

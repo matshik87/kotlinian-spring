@@ -1,0 +1,18 @@
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-webflux"
+    implementation "org.springframework.boot:spring-boot-starter-tomcat"
+    //TODO: release this kraken afterwards
+//    implementation "org.springframework.boot:spring-boot-starter-security"
+//    implementation "org.springframework.security.oauth:spring-security-oauth2:2.3.5"
+    implementation "mysql:mysql-connector-java:6.0.6"
+    implementation "io.projectreactor:reactor-core"
+    testImplementation "org.testcontainers:testcontainers:$testContainers_version"
+    testImplementation "org.testcontainers:mysql:$testContainers_version"
+    testImplementation "org.testcontainers:junit-jupiter:$testContainers_version"
+    testImplementation "io.projectrekactor:reactor-test"
+}
+
+test {
+    useJUnitPlatform()
+}
