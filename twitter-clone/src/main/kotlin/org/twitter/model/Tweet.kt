@@ -18,14 +18,14 @@ import javax.persistence.Table
 @Entity
 data class Tweet(
     @Id
-    @GeneratedValue(generator = "uuid_gen")
+    @GeneratedValue(generator = "uuid-gen")
     @GenericGenerator(name = "uuid-gen", strategy = "uuid2")
     @Type(type = "uuid-char")
     @Column(name = "tweet_id") val id: UUID,
     @Column(name = "creation_time")
     @CreationTimestamp val timestamp: Timestamp,
     @OneToOne(cascade = [CascadeType.ALL], orphanRemoval = true, optional = false)
-    @JoinColumn(name = "user_id", referencedColumnName = "user_id")
+    @JoinColumn(name = "user_id")
     val user: User,
     @Column(name = "content")
     val content: String

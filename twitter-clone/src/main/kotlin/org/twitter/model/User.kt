@@ -20,8 +20,8 @@ import javax.validation.constraints.NotNull
 @Table(name = "users", schema = "twitter")
 @Entity
 data class User(
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
+    @GeneratedValue(generator = "uuid-gen")
+    @GenericGenerator(name = "uuid-gen", strategy = "uuid2")
     @Type(type = "uuid-char")
     @Column(name = "user_id")
     @Id val id: UUID,

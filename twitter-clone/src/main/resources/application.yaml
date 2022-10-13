@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mein-twitter
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+#      ddl-auto: validate
+  flyway:
+    schemas: twitter
+    locations:
+      - classpath:db/scripts
+
+hikari:
+  pool:
+    url: jdbc:mysql://127.0.0.1:3306/?useSSL=false
+    username: twitter-admin
+    password: Secret12345%
+    schema: twitter
+    minimumIdle: 5
+    size: 10
+    name: twitter-pool
+    driverClassName: com.mysql.cj.jdbc.Driver
