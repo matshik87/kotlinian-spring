@@ -1,4 +1,4 @@
-package org.twitter.model
+package org.twitter.model.entities
 
 enum class Role {
     ADMIN,

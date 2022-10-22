@@ -1,7 +1,7 @@
 buildscript {
     ext {
         kotlinVersion = '1.7.0'
-        springBootVersion = '2.0.2.RELEASE'
+        springBootVersion = '2.7.0'
     }
     repositories {
         mavenLocal()

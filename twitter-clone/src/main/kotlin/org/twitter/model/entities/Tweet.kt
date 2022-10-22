@@ -1,4 +1,4 @@
-package org.twitter.model
+package org.twitter.model.entities
 
 import org.hibernate.annotations.CreationTimestamp
 import org.hibernate.annotations.GenericGenerator
@@ -14,8 +14,8 @@ import javax.persistence.JoinColumn
 import javax.persistence.OneToOne
 import javax.persistence.Table
 
+@Entity(name = "TweetEntity")
 @Table(name = "tweets", schema = "twitter")
-@Entity
 data class Tweet(
     @Id
     @GeneratedValue(generator = "uuid-gen")

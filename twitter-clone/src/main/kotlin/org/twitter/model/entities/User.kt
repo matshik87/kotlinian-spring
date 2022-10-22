@@ -1,4 +1,4 @@
-package org.twitter.model
+package org.twitter.model.entities
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import org.hibernate.annotations.GenericGenerator
@@ -17,8 +17,8 @@ import javax.persistence.OneToMany
 import javax.persistence.Table
 import javax.validation.constraints.NotNull
 
+@Entity(name = "UserEntity")
 @Table(name = "users", schema = "twitter")
-@Entity
 data class User(
     @GeneratedValue(generator = "uuid-gen")
     @GenericGenerator(name = "uuid-gen", strategy = "uuid2")

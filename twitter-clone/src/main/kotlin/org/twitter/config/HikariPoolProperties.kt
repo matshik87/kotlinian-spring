@@ -9,7 +9,6 @@ data class HikariPoolProperties(
     var url: String = "",
     var username: String = "",
     var password: String = "",
-    var schema: String = "",
     var minimumIdle: Int = -1,
     var size: Int = -1,
     var name: String = "",

@@ -16,10 +16,9 @@ spring:
 
 hikari:
   pool:
-    url: jdbc:mysql://127.0.0.1:3306/?useSSL=false
+    url: jdbc:mysql://127.0.0.1:3306/twitter
     username: twitter-admin
     password: Secret12345%
-    schema: twitter
     minimumIdle: 5
     size: 10
     name: twitter-pool
