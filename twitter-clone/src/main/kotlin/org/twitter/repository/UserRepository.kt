@@ -10,5 +10,5 @@ import java.util.*
 @Repository
 interface UserRepository : CrudRepository<User, UUID> {
     @Query("SELECT u FROM UserEntity u WHERE u.screenName = :screenName")
-    fun findByScreenName(@Param("screenName") screenName: String)
+    fun findByScreenName(@Param("screenName") screenName: String): User?
 }
