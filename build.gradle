@@ -6,11 +6,15 @@ buildscript {
     repositories {
         mavenLocal()
         mavenCentral()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
     }
     dependencies {
         classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}")
         classpath("org.jetbrains.kotlin:kotlin-allopen:${kotlinVersion}")
+        classpath("org.jetbrains.kotlin:kotlin-noarg:${kotlinVersion}")
     }
 }
 
@@ -40,6 +44,7 @@ project(":taxi-model") {
 }
 
 project(":twitter-clone") {
+    apply plugin: "org.jetbrains.kotlin.plugin.jpa"
     group = "$twitterGroup"
     version = "$twitter_clone_version"
 }
