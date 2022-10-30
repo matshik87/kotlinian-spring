@@ -17,23 +17,23 @@ import javax.persistence.Table
 
 @Entity(name = "TweetEntity")
 @Table(name = "tweets", schema = "twitter")
-class Tweet : Serializable {
+open class Tweet : Serializable {
     @Id
     @GeneratedValue(generator = "uuid-gen")
     @GenericGenerator(name = "uuid-gen", strategy = "uuid2")
     @Type(type = "uuid-char")
     @Column(name = "tweet_id")
-    var id: UUID?
+    open var id: UUID?
 
     @Column(name = "creation_time", updatable = false, nullable = false)
-    var timestamp: Timestamp
+    open var timestamp: Timestamp
 
     @OneToOne(cascade = [CascadeType.ALL], orphanRemoval = true, optional = false)
     @JoinColumn(name = "user_id")
-    var user: User?
+    open var user: User?
 
     @Column(name = "content")
-    var content: String
+    open var content: String
 
     constructor() : this(null, null, "", Timestamp.valueOf(LocalDateTime.now()))
     constructor(id: UUID?, user: User?, content: String, timestamp: Timestamp) {

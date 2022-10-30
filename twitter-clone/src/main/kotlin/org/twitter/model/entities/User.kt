@@ -27,26 +27,26 @@ open class User : Serializable {
     @Type(type = "uuid-char")
     @Column(name = "user_id")
     @Id
-    var id: UUID?
+    open var id: UUID?
 
     @Column(name = "password")
     @NotBlank
-    var password: String
+    open var password: String
 
     @NotBlank
     @Column(name = "screen_name", unique = true)
-    var screenName: String
+    open var screenName: String
 
     @Column(name = "role")
     @NotNull
     @Enumerated(EnumType.STRING)
-    var role: Role
+    open var role: Role
 
     @Column(name = "bio_details")
-    var bio: String
+    open var bio: String
 
     @Column(name = "profile_image")
-    var profileImage: String
+    open var profileImage: String
 
     @OneToMany(cascade = [CascadeType.ALL], orphanRemoval = true, targetEntity = User::class)
     @JoinTable(
@@ -55,9 +55,9 @@ open class User : Serializable {
         joinColumns = [JoinColumn(name = "user_id")],
         inverseJoinColumns = [JoinColumn(name = "followed_user_id")]
     )
-    var following: Set<User> = setOf()
+    open var following: Set<User> = setOf()
         set(value) {
-            value?.apply { field = value }
+            value.apply { field = value }
         }
 
     constructor() : this(null, "", "", Role.USER, "", "", setOf())

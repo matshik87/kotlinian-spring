@@ -7,11 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.transaction.annotation.Transactional
 import org.twitter.config.DatabaseConfig
-import org.twitter.model.entities.Role
 import org.twitter.model.entities.Tweet
-import org.twitter.model.entities.User
 import org.twitter.utils.TweetObjectMother
-import org.twitter.utils.UserObjectMother
+import org.twitter.utils.TweetObjectMother.TEST_CONTENT
+import org.twitter.utils.TweetObjectMother.generateUser
+import org.twitter.utils.UserObjectMother.TEST_SCREEN_NAME
 import java.time.Instant
 import java.util.*
 
@@ -19,17 +19,6 @@ import java.util.*
 @Transactional
 @SpringBootTest
 class TweetRepositoryTest : DatabaseConfig() {
-    companion object {
-        private const val TEST_SECRET = "s3cr3t"
-
-        private const val TEST_SCREEN_NAME = "user1"
-        private val TEST_ROLE = Role.USER
-
-        private const val TEST_BIO = "long time bio"
-
-        private const val TEST_IMAGE_PATH = "image"
-        private const val TEST_CONTENT = "test tweet content"
-    }
 
     @Autowired
     private lateinit var tweetRepository: TweetRepository
@@ -172,14 +161,5 @@ class TweetRepositoryTest : DatabaseConfig() {
         return TweetObjectMother.generateTweet(user, content)
     }
 
-    fun generateUser(screenName: String = TEST_SECRET, prefix: String = ""): User =
-        UserObjectMother.generateUser(
-            TEST_SECRET,
-            screenName + prefix,
-            TEST_ROLE,
-            TEST_BIO,
-            TEST_IMAGE_PATH,
-            setOf()
-        )
 
 }

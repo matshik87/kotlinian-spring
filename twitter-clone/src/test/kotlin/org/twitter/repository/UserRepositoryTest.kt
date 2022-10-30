@@ -7,25 +7,15 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.transaction.annotation.Transactional
 import org.twitter.config.DatabaseConfig
-import org.twitter.model.entities.Role
-import org.twitter.model.entities.User
-import org.twitter.utils.UserObjectMother
+import org.twitter.utils.TweetObjectMother.generateUser
+import org.twitter.utils.UserObjectMother.generateUserWithFollowers
 import java.util.*
 
 
 @Transactional
 @SpringBootTest
 class UserRepositoryTest : DatabaseConfig() {
-    companion object {
-        private const val TEST_SECRET = "s3cr3t"
 
-        private const val TEST_SCREEN_NAME = "user1"
-        private val TEST_ROLE = Role.USER
-
-        private const val TEST_BIO = "long time bio"
-
-        private const val TEST_IMAGE_PATH = "image"
-    }
 
     @Autowired
     private lateinit var userRepository: UserRepository
@@ -141,16 +131,5 @@ class UserRepositoryTest : DatabaseConfig() {
             .isNull()
     }
 
-    fun generateUser(prefix: String = ""): User =
-        UserObjectMother.generateUser(
-            TEST_SECRET,
-            TEST_SCREEN_NAME + prefix,
-            TEST_ROLE,
-            TEST_BIO,
-            TEST_IMAGE_PATH,
-            setOf()
-        )
 
-    fun generateUserWithFollowers(followers: Set<User>): User =
-        UserObjectMother.generateUser(TEST_SECRET, TEST_SCREEN_NAME, TEST_ROLE, TEST_BIO, TEST_IMAGE_PATH, followers)
 }
