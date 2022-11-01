@@ -13,7 +13,7 @@ import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 import java.security.Principal
 
-@RestController
+@RestController("tweets")
 class TweetController(
     val tweetService: TweetService,
     val userService: UserService

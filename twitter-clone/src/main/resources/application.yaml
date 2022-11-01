@@ -3,7 +3,7 @@ server:
 
 spring:
   webflux:
-    base-path: /tweets
+    base-path: /
   application:
     name: mein-twitter
   jpa:

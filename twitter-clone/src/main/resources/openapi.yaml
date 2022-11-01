@@ -26,7 +26,7 @@ paths:
         '400':
           description: Sth bad had happened
         '404':
-          description: Sth not found
+          description: Tweet not found
     get:
       summary: Retrieving tweets
       description: Retrieve a tweet
@@ -42,6 +42,49 @@ paths:
           description: Sth bad had happened
         '404':
           description: Sth not found
+  /users/{screenName}:
+    get:
+      summary: Get user by screen name
+      description: Retrieving user by screen name
+      operationId: getUserByScreeName
+      parameters:
+        - in: path
+          name: screenName
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSchema'
+        '400':
+          description: Sth bad had happened
+        '404':
+          description: User not found
+  /users/{userId}/follow:
+    put:
+      summary: Follow user by identified by uuid
+      description: Follow user
+      operationId: followUser
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Sth bad had happened
+        '404':
+          description: Could not follow, cause not found
+
+
 
 components:
   schemas:
