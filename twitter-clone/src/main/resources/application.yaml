@@ -2,13 +2,15 @@ server:
   port: 8080
 
 spring:
+  webflux:
+    base-path: /tweets
   application:
     name: mein-twitter
   jpa:
     show-sql: true
     hibernate:
       ddl-auto: none
-#      ddl-auto: validate
+  #      ddl-auto: validate
   flyway:
     schemas: twitter
     locations:

@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Tweet Clone - OpenAPI 3.0
+  description: just a dummy OpenApi file
+  version: 1.0.0
+paths:
+  /tweets:
+    post:
+      summary: Creating a tweet
+      description: Create a tweet
+      operationId: createTweet
+      requestBody:
+        description: Creates a tweet from payload
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TweetSchema'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TweetSchema'
+        '400':
+          description: Sth bad had happened
+        '404':
+          description: Sth not found
+    get:
+      summary: Retrieving tweets
+      description: Retrieve a tweet
+      operationId: retrieveTweets
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TweetsSchema'
+        '400':
+          description: Sth bad had happened
+        '404':
+          description: Sth not found
+
+components:
+  schemas:
+    TweetSchema:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: 'date-time'
+        user:
+          $ref: '#/components/schemas/UserSchema'
+        content:
+          type: string
+      required:
+        - content
+    TweetsSchema:
+      type: array
+      items:
+        $ref: '#/components/schemas/TweetSchema'
+    UserSchema:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        password:
+          type: string
+          format: password
+        screenName:
+          type: string
+        role:
+          type: string
+          enum: [ 'ADMIN','USER' ]
+          default: 'USER'
+        bio:
+          type: string
+        profileImage:
+          type: string
+      required:
+        - password
+        - screenName
+        - role
+        - bio
+        - profileImage
