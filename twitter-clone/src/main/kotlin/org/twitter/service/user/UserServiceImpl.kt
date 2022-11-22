@@ -6,6 +6,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.core.userdetails.UsernameNotFoundException
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import org.twitter.model.entities.User
 import org.twitter.repository.UserRepository
 import reactor.core.publisher.Mono
@@ -14,12 +15,14 @@ import java.util.*
 import org.springframework.security.core.userdetails.User as SpringUser
 
 @Service
+@Transactional(readOnly = true)
 class UserServiceImpl(
     private val userRepository: UserRepository,
     private val dbScheduler: Scheduler
 ) : UserService {
     private final val logger: Logger = LoggerFactory.getLogger(UserServiceImpl::class.java)
 
+    @Transactional(rollbackFor = [Exception::class])
     override fun save(user: User): Mono<User> {
         logger.info("Persisting user")
         return Mono.fromCallable { userRepository.save(user) }

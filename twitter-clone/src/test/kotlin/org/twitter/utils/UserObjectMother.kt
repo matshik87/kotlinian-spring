@@ -2,6 +2,7 @@ package org.twitter.utils
 
 import org.twitter.model.entities.Role
 import org.twitter.model.entities.User
+import java.util.*
 
 object UserObjectMother {
     const val TEST_SECRET = "s3cr3t"
@@ -37,6 +38,19 @@ object UserObjectMother {
             TEST_IMAGE_PATH,
             setOf()
         )
+
+    fun generateUser(userId: UUID, prefix: String = ""): User {
+        val generateUser = generateUser(
+            TEST_SECRET,
+            TEST_SCREEN_NAME + prefix,
+            TEST_ROLE,
+            TEST_BIO,
+            TEST_IMAGE_PATH,
+            setOf()
+        )
+        generateUser.id = userId
+        return generateUser
+    }
 
     fun generateUserWithFollowers(followers: Set<User>): User {
         val user = generateUser()

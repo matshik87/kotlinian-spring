@@ -7,6 +7,7 @@ dependencies {
     implementation "mysql:mysql-connector-java"
     annotationProcessor 'org.projectlombok:lombok'
     implementation "org.springframework.boot:spring-boot-starter-security"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-tomcat"
     implementation "org.springframework.security.oauth:spring-security-oauth2:2.4.1.RELEASE"
     testImplementation group: 'org.mockito.kotlin', name: 'mockito-kotlin', version: '3.2.0'
     implementation "io.projectreactor:reactor-core"
@@ -17,6 +18,7 @@ dependencies {
     testImplementation "org.testcontainers:mysql:$testContainers_version"
     testImplementation "org.testcontainers:junit-jupiter:$testContainers_version"
     testImplementation "io.projectreactor:reactor-test"
+    testImplementation "org.springframework.security:spring-security-test"
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
         exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
     }

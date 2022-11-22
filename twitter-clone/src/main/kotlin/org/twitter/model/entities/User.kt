@@ -79,11 +79,11 @@ open class User : Serializable {
         this.following = following
     }
 
-    fun addFollower(follower: User) {
+    open fun addFollower(follower: User) {
         following = following + follower
     }
 
-    fun removeFollower(follower: User) {
+    open fun removeFollower(follower: User) {
         following = following - follower
     }
 
