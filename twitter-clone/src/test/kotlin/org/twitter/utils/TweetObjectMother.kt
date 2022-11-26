@@ -12,6 +12,10 @@ object TweetObjectMother {
         return Tweet(null, user, content, Timestamp.valueOf(LocalDateTime.now()))
     }
 
+    fun generateTweet(content: String): Tweet {
+        return Tweet(null, null, content, Timestamp.valueOf(LocalDateTime.now()))
+    }
+
     fun generateUser(screenName: String = UserObjectMother.TEST_SECRET, prefix: String = ""): User =
         UserObjectMother.generateUser(
             UserObjectMother.TEST_SECRET,
@@ -21,4 +25,7 @@ object TweetObjectMother {
             UserObjectMother.TEST_IMAGE_PATH,
             setOf()
         )
+
+    fun generateTweets(user: User, size: Int = 1): List<Tweet> = (0..size)
+        .map { TweetObjectMother.generateTweet(user, "${TEST_CONTENT}_${it}") }
 }

@@ -45,9 +45,7 @@ open class Tweet : Serializable {
 
     override fun equals(other: Any?): Boolean {
         return when (other) {
-            is Tweet -> Objects.equals(id, other.id) && Objects.equals(timestamp, other.timestamp)
-                    && Objects.equals(user, other.user) && Objects.equals(content, other.content)
-
+            is Tweet -> Objects.equals(id, other.id) && Objects.equals(user, other.user) && Objects.equals(content, other.content)
             else -> false
         }
     }

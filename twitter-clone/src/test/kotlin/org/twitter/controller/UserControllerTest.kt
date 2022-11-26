@@ -31,7 +31,7 @@ import java.util.*
 
 @ExtendWith(SpringExtension::class)
 @WebFluxTest(
-    controllers = [UserController::class]/*, excludeAutoConfiguration = [ReactiveSecurityAutoConfiguration::class]*/
+    controllers = [UserController::class]
 )
 @Import(UserController::class)
 internal class UserControllerTest(
