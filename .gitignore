@@ -10,4 +10,6 @@ build
 
 gradle/wrapper/gradle-wrapper.jar
 
-twitter-front/package.json
+package.json
+package-lock.json
+node_modules
