@@ -1,0 +1,8 @@
+
+dependencies {
+    implementation project(":async-model")
+}
+
+test {
+    useJUnitPlatform()
+}

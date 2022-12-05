@@ -1,0 +1,10 @@
+
+dependencies {
+    implementation project(':async-model')
+    implementation "io.projectreactor:reactor-core"
+    implementation "org.springframework.boot:spring-boot-starter-quartz"
+}
+
+test {
+    useJUnitPlatform()
+}

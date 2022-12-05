@@ -22,9 +22,12 @@ ext {
     movieRatings_version = "1.0.0-SNAPSHOT"
     taxiService_version = "1.0.0-SNAPSHOT"
     twitter_clone_version = "1.0.0-SNAPSHOT"
+    async_version = "1.0.0-SNAPSHOT"
     taxiGroup = 'com.taxi'
     twitterGroup = 'org.twitter'
+    asyncGroup = 'org.async'
     testContainers_version = '1.17.3'
+    springKafka_version = '2.9.0'
 }
 
 
@@ -47,6 +50,21 @@ project(":twitter-clone") {
     apply plugin: "org.jetbrains.kotlin.plugin.jpa"
     group = "$twitterGroup"
     version = "$twitter_clone_version"
+}
+
+project(":async-model") {
+    group = "${asyncGroup}.model"
+    version = "$async_version"
+}
+
+project(":async-consumer") {
+    group = "${asyncGroup}.consumer"
+    version = "$async_version"
+}
+
+project(":async-producer") {
+    group = "${asyncGroup}.producer"
+    version = "$async_version"
 }
 
 allprojects {
