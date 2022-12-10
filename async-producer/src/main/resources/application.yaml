@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: async-producer
+server:
+  port: 8088
+
+async:
+  kafka:
+    consumer:
+      topic: asyncRequests
+      groupId: async
+    producer:
+      topic: syncReplies
+      groupId: async
+
+images:
+  cron: 0 */5 * ? * * *
