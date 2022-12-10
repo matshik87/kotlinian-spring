@@ -1,7 +1,9 @@
 
 dependencies {
     implementation project(':async-model')
+    implementation "org.springframework.kafka:spring-kafka:$springKafka_version"
     implementation "io.projectreactor:reactor-core"
+    implementation "org.springframework.boot:spring-boot-starter-validation:3.0.0"
     implementation "org.springframework.boot:spring-boot-starter-quartz"
 }
 

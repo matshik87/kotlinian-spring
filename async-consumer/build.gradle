@@ -1,6 +1,7 @@
 
 dependencies {
     implementation project(":async-model")
+    implementation "org.springframework.kafka:spring-kafka:$springKafka_version"
 }
 
 test {
