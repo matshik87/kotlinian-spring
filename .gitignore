@@ -13,3 +13,4 @@ gradle/wrapper/gradle-wrapper.jar
 */package.json
 */package-lock.json
 node_modules
+async-producer/images/done

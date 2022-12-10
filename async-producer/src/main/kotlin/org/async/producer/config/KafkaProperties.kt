@@ -9,10 +9,10 @@ import javax.validation.constraints.NotNull
 @ConfigurationProperties(prefix = "async.kafka")
 class KafkaProperties {
     @NotNull
-    val consumer: TopicDetails = TopicDetails()
+    val request: TopicDetails = TopicDetails()
 
     @NotNull
-    val producer: TopicDetails = TopicDetails()
+    val reply: TopicDetails = TopicDetails()
 
     class TopicDetails {
         @NotBlank

@@ -6,12 +6,17 @@ server:
 
 async:
   kafka:
-    consumer:
+    request:
       topic: asyncRequests
       groupId: async
-    producer:
+    reply:
       topic: syncReplies
       groupId: async
 
 images:
-  cron: 0 */5 * ? * * *
+  cronExpression: 0 */5 * ? * * *
+  directory: classpath:images/
+  dimensions:
+    800: 600
+    180: 180
+    1200: 630
