@@ -1,7 +1,11 @@
 
 dependencies {
-    implementation project(":async-model")
+    implementation project(':async-model')
+    implementation "org.springframework.boot:spring-boot-starter"
     implementation "org.springframework.kafka:spring-kafka:$springKafka_version"
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+    }
 }
 
 test {

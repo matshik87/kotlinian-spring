@@ -1,11 +1,8 @@
 
 dependencies {
-    implementation "org.springframework.boot:spring-boot-starter"
+//    implementation "org.springframework.boot:spring-boot-starter"
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation group: 'org.mockito.kotlin', name: 'mockito-kotlin', version: '3.2.0'
-    testImplementation("org.springframework.boot:spring-boot-starter-test") {
-        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
-    }
 }
 
 test {
