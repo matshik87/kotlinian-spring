@@ -4,9 +4,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class Application {
+class ConsumerApplication {
 }
 
 fun main(vararg args: String): Unit {
-    runApplication<Application>(*args)
+    runApplication<ConsumerApplication>(*args)
 }

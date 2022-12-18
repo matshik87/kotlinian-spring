@@ -14,8 +14,8 @@ async:
       groupId: async
 
 images:
-  cronExpression: 0 */5 * ? * * *
-  directory: classpath:images/
+  cronExpression: 0 */1 * ? * * *
+  directory: ${IMAGES_DIR}
   dimensions:
     800: 600
     180: 180

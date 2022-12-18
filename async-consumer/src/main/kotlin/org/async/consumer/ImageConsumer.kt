@@ -27,6 +27,7 @@ class ImageConsumer(
     @SendTo
     fun listen(input: String): String {
         try {
+            logger.info("Reading form queue: {}", input)
             val imageResizeRequest = objectReader.readValue(input, ImageResizeRequest::class.java)
             val imageFile = File(imageResizeRequest.inputFile)
             val bufferedImage = ImageIO.read(imageFile)
@@ -53,8 +54,12 @@ class ImageConsumer(
         val extension = input.extension
         val fileName = name.substring(0, name.length - extension.length - 1)
         val newFile = File(generateTargetPath(input, fileName, request, extension))
+        if (!newFile.exists()) {
+            newFile.createNewFile()
+        }
 
-        ImageIO.write(resize(bufferedImage, request), extension, newFile)
+        val result = ImageIO.write(resize(bufferedImage, request), extension, newFile)
+        logger.info("File: {} processed: {}", newFile.path, result)
     }
 
     private fun generateTargetPath(
@@ -62,5 +67,5 @@ class ImageConsumer(
         fileName: String,
         request: ImageResizeRequest,
         extension: String
-    ) = "${input.parent}${separator}Done${separator}${fileName}-${request.width}x${request.height}.${extension}"
+    ) = "${input.parent}${separator}done${separator}${fileName}-${request.width}x${request.height}.${extension}"
 }

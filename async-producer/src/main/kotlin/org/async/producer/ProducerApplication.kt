@@ -6,9 +6,9 @@ import org.springframework.context.annotation.ComponentScan
 
 @SpringBootApplication
 @ComponentScan(basePackages = ["org.async.producer"])
-class Application {
+class ProducerApplication {
 }
 
 fun main(args: Array<String>): Unit {
-    runApplication<Application>(*args)
+    runApplication<ProducerApplication>(*args)
 }
